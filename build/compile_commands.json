@@ -1,0 +1,92 @@
+[
+{
+  "directory": "/home/runner/work/Master-Chess/Master-Chess/build",
+  "command": "/usr/bin/c++  -I/home/runner/work/Master-Chess/Master-Chess/src/engine -O3 -DNDEBUG -std=gnu++20 -Wall -Wextra -Wpedantic -O3 -march=native -DNDEBUG -o CMakeFiles/master-chess.dir/src/engine/bitboard.cpp.o -c /home/runner/work/Master-Chess/Master-Chess/src/engine/bitboard.cpp",
+  "file": "/home/runner/work/Master-Chess/Master-Chess/src/engine/bitboard.cpp",
+  "output": "CMakeFiles/master-chess.dir/src/engine/bitboard.cpp.o"
+},
+{
+  "directory": "/home/runner/work/Master-Chess/Master-Chess/build",
+  "command": "/usr/bin/c++  -I/home/runner/work/Master-Chess/Master-Chess/src/engine -O3 -DNDEBUG -std=gnu++20 -Wall -Wextra -Wpedantic -O3 -march=native -DNDEBUG -o CMakeFiles/master-chess.dir/src/engine/board.cpp.o -c /home/runner/work/Master-Chess/Master-Chess/src/engine/board.cpp",
+  "file": "/home/runner/work/Master-Chess/Master-Chess/src/engine/board.cpp",
+  "output": "CMakeFiles/master-chess.dir/src/engine/board.cpp.o"
+},
+{
+  "directory": "/home/runner/work/Master-Chess/Master-Chess/build",
+  "command": "/usr/bin/c++  -I/home/runner/work/Master-Chess/Master-Chess/src/engine -O3 -DNDEBUG -std=gnu++20 -Wall -Wextra -Wpedantic -O3 -march=native -DNDEBUG -o CMakeFiles/master-chess.dir/src/engine/movegen.cpp.o -c /home/runner/work/Master-Chess/Master-Chess/src/engine/movegen.cpp",
+  "file": "/home/runner/work/Master-Chess/Master-Chess/src/engine/movegen.cpp",
+  "output": "CMakeFiles/master-chess.dir/src/engine/movegen.cpp.o"
+},
+{
+  "directory": "/home/runner/work/Master-Chess/Master-Chess/build",
+  "command": "/usr/bin/c++  -I/home/runner/work/Master-Chess/Master-Chess/src/engine -O3 -DNDEBUG -std=gnu++20 -Wall -Wextra -Wpedantic -O3 -march=native -DNDEBUG -o CMakeFiles/master-chess.dir/src/engine/transposition.cpp.o -c /home/runner/work/Master-Chess/Master-Chess/src/engine/transposition.cpp",
+  "file": "/home/runner/work/Master-Chess/Master-Chess/src/engine/transposition.cpp",
+  "output": "CMakeFiles/master-chess.dir/src/engine/transposition.cpp.o"
+},
+{
+  "directory": "/home/runner/work/Master-Chess/Master-Chess/build",
+  "command": "/usr/bin/c++  -I/home/runner/work/Master-Chess/Master-Chess/src/engine -O3 -DNDEBUG -std=gnu++20 -Wall -Wextra -Wpedantic -O3 -march=native -DNDEBUG -o CMakeFiles/master-chess.dir/src/engine/search.cpp.o -c /home/runner/work/Master-Chess/Master-Chess/src/engine/search.cpp",
+  "file": "/home/runner/work/Master-Chess/Master-Chess/src/engine/search.cpp",
+  "output": "CMakeFiles/master-chess.dir/src/engine/search.cpp.o"
+},
+{
+  "directory": "/home/runner/work/Master-Chess/Master-Chess/build",
+  "command": "/usr/bin/c++  -I/home/runner/work/Master-Chess/Master-Chess/src/engine -O3 -DNDEBUG -std=gnu++20 -Wall -Wextra -Wpedantic -O3 -march=native -DNDEBUG -o CMakeFiles/master-chess.dir/src/engine/uci.cpp.o -c /home/runner/work/Master-Chess/Master-Chess/src/engine/uci.cpp",
+  "file": "/home/runner/work/Master-Chess/Master-Chess/src/engine/uci.cpp",
+  "output": "CMakeFiles/master-chess.dir/src/engine/uci.cpp.o"
+},
+{
+  "directory": "/home/runner/work/Master-Chess/Master-Chess/build",
+  "command": "/usr/bin/c++  -I/home/runner/work/Master-Chess/Master-Chess/src/engine -O3 -DNDEBUG -std=gnu++20 -Wall -Wextra -Wpedantic -O3 -march=native -DNDEBUG -o CMakeFiles/master-chess.dir/src/engine/main.cpp.o -c /home/runner/work/Master-Chess/Master-Chess/src/engine/main.cpp",
+  "file": "/home/runner/work/Master-Chess/Master-Chess/src/engine/main.cpp",
+  "output": "CMakeFiles/master-chess.dir/src/engine/main.cpp.o"
+},
+{
+  "directory": "/home/runner/work/Master-Chess/Master-Chess/build",
+  "command": "/usr/bin/c++  -I/home/runner/work/Master-Chess/Master-Chess/src/engine -O3 -DNDEBUG -std=gnu++20 -Wall -Wextra -Wpedantic -O3 -march=native -DNDEBUG -o CMakeFiles/master-chess-tests.dir/tests/test_bitboard.cpp.o -c /home/runner/work/Master-Chess/Master-Chess/tests/test_bitboard.cpp",
+  "file": "/home/runner/work/Master-Chess/Master-Chess/tests/test_bitboard.cpp",
+  "output": "CMakeFiles/master-chess-tests.dir/tests/test_bitboard.cpp.o"
+},
+{
+  "directory": "/home/runner/work/Master-Chess/Master-Chess/build",
+  "command": "/usr/bin/c++  -I/home/runner/work/Master-Chess/Master-Chess/src/engine -O3 -DNDEBUG -std=gnu++20 -Wall -Wextra -Wpedantic -O3 -march=native -DNDEBUG -o CMakeFiles/master-chess-tests.dir/tests/test_board.cpp.o -c /home/runner/work/Master-Chess/Master-Chess/tests/test_board.cpp",
+  "file": "/home/runner/work/Master-Chess/Master-Chess/tests/test_board.cpp",
+  "output": "CMakeFiles/master-chess-tests.dir/tests/test_board.cpp.o"
+},
+{
+  "directory": "/home/runner/work/Master-Chess/Master-Chess/build",
+  "command": "/usr/bin/c++  -I/home/runner/work/Master-Chess/Master-Chess/src/engine -O3 -DNDEBUG -std=gnu++20 -Wall -Wextra -Wpedantic -O3 -march=native -DNDEBUG -o CMakeFiles/master-chess-tests.dir/tests/test_search.cpp.o -c /home/runner/work/Master-Chess/Master-Chess/tests/test_search.cpp",
+  "file": "/home/runner/work/Master-Chess/Master-Chess/tests/test_search.cpp",
+  "output": "CMakeFiles/master-chess-tests.dir/tests/test_search.cpp.o"
+},
+{
+  "directory": "/home/runner/work/Master-Chess/Master-Chess/build",
+  "command": "/usr/bin/c++  -I/home/runner/work/Master-Chess/Master-Chess/src/engine -O3 -DNDEBUG -std=gnu++20 -Wall -Wextra -Wpedantic -O3 -march=native -DNDEBUG -o CMakeFiles/master-chess-tests.dir/src/engine/bitboard.cpp.o -c /home/runner/work/Master-Chess/Master-Chess/src/engine/bitboard.cpp",
+  "file": "/home/runner/work/Master-Chess/Master-Chess/src/engine/bitboard.cpp",
+  "output": "CMakeFiles/master-chess-tests.dir/src/engine/bitboard.cpp.o"
+},
+{
+  "directory": "/home/runner/work/Master-Chess/Master-Chess/build",
+  "command": "/usr/bin/c++  -I/home/runner/work/Master-Chess/Master-Chess/src/engine -O3 -DNDEBUG -std=gnu++20 -Wall -Wextra -Wpedantic -O3 -march=native -DNDEBUG -o CMakeFiles/master-chess-tests.dir/src/engine/board.cpp.o -c /home/runner/work/Master-Chess/Master-Chess/src/engine/board.cpp",
+  "file": "/home/runner/work/Master-Chess/Master-Chess/src/engine/board.cpp",
+  "output": "CMakeFiles/master-chess-tests.dir/src/engine/board.cpp.o"
+},
+{
+  "directory": "/home/runner/work/Master-Chess/Master-Chess/build",
+  "command": "/usr/bin/c++  -I/home/runner/work/Master-Chess/Master-Chess/src/engine -O3 -DNDEBUG -std=gnu++20 -Wall -Wextra -Wpedantic -O3 -march=native -DNDEBUG -o CMakeFiles/master-chess-tests.dir/src/engine/movegen.cpp.o -c /home/runner/work/Master-Chess/Master-Chess/src/engine/movegen.cpp",
+  "file": "/home/runner/work/Master-Chess/Master-Chess/src/engine/movegen.cpp",
+  "output": "CMakeFiles/master-chess-tests.dir/src/engine/movegen.cpp.o"
+},
+{
+  "directory": "/home/runner/work/Master-Chess/Master-Chess/build",
+  "command": "/usr/bin/c++  -I/home/runner/work/Master-Chess/Master-Chess/src/engine -O3 -DNDEBUG -std=gnu++20 -Wall -Wextra -Wpedantic -O3 -march=native -DNDEBUG -o CMakeFiles/master-chess-tests.dir/src/engine/transposition.cpp.o -c /home/runner/work/Master-Chess/Master-Chess/src/engine/transposition.cpp",
+  "file": "/home/runner/work/Master-Chess/Master-Chess/src/engine/transposition.cpp",
+  "output": "CMakeFiles/master-chess-tests.dir/src/engine/transposition.cpp.o"
+},
+{
+  "directory": "/home/runner/work/Master-Chess/Master-Chess/build",
+  "command": "/usr/bin/c++  -I/home/runner/work/Master-Chess/Master-Chess/src/engine -O3 -DNDEBUG -std=gnu++20 -Wall -Wextra -Wpedantic -O3 -march=native -DNDEBUG -o CMakeFiles/master-chess-tests.dir/src/engine/search.cpp.o -c /home/runner/work/Master-Chess/Master-Chess/src/engine/search.cpp",
+  "file": "/home/runner/work/Master-Chess/Master-Chess/src/engine/search.cpp",
+  "output": "CMakeFiles/master-chess-tests.dir/src/engine/search.cpp.o"
+}
+]
