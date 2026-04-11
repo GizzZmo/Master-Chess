@@ -1,22 +1,20 @@
-Start testing: Apr 11 10:36 UTC
+Start testing: Apr 11 11:23 UTC
 ----------------------------------------------------------
 1/1 Testing: unit_tests
 1/1 Test: unit_tests
 Command: "/home/runner/work/Master-Chess/Master-Chess/build/master-chess-tests"
 Directory: /home/runner/work/Master-Chess/Master-Chess/build
-"unit_tests" start time: Apr 11 10:36 UTC
+"unit_tests" start time: Apr 11 11:23 UTC
 Output:
 ----------------------------------------------------------
-FAIL: info.score >= MATE_SCORE - 10  (/home/runner/work/Master-Chess/Master-Chess/tests/test_search.cpp:73)
-FAIL: info.score >= -200 && info.score <= 200  (/home/runner/work/Master-Chess/Master-Chess/tests/test_search.cpp:91)
 
-=== Results: 60 passed, 2 failed ===
+=== Results: 71 passed, 0 failed ===
 <end of output>
-Test time =   0.01 sec
+Test time =   0.23 sec
 ----------------------------------------------------------
-Test Failed.
-"unit_tests" end time: Apr 11 10:36 UTC
+Test Passed.
+"unit_tests" end time: Apr 11 11:23 UTC
 "unit_tests" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Apr 11 10:36 UTC
+End testing: Apr 11 11:23 UTC

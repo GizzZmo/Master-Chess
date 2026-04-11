@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.16)
 project(MasterChess VERSION 1.0.0 LANGUAGES CXX)
 
 # ─── Build options ────────────────────────────────────────────────────────────
+option(USE_SYZYGY "Enable Syzygy endgame tablebase probing via fathom" OFF)
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -36,6 +38,22 @@ set(ENGINE_SOURCES
 
 add_executable(master-chess ${ENGINE_SOURCES})
 target_include_directories(master-chess PRIVATE src/engine)
+
+# ─── Syzygy / fathom integration (optional) ──────────────────────────────────
+if(USE_SYZYGY)
+    find_path(FATHOM_INCLUDE_DIR tbprobe.h
+              HINTS "${CMAKE_SOURCE_DIR}/thirdparty/fathom/src")
+    find_library(FATHOM_LIBRARY NAMES fathom
+                 HINTS "${CMAKE_SOURCE_DIR}/thirdparty/fathom")
+    if(FATHOM_INCLUDE_DIR AND FATHOM_LIBRARY)
+        target_compile_definitions(master-chess PRIVATE USE_SYZYGY)
+        target_include_directories(master-chess PRIVATE "${FATHOM_INCLUDE_DIR}")
+        target_link_libraries(master-chess PRIVATE "${FATHOM_LIBRARY}")
+        message(STATUS "Syzygy/fathom enabled: ${FATHOM_LIBRARY}")
+    else()
+        message(WARNING "USE_SYZYGY=ON but fathom not found; Syzygy support disabled")
+    endif()
+endif()
 
 # ─── Tests ────────────────────────────────────────────────────────────────────
 enable_testing()

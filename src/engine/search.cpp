@@ -1,4 +1,5 @@
 #include "search.h"
+#include "syzygy.h"
 #include <algorithm>
 #include <climits>
 #include <cstring>
@@ -12,6 +13,13 @@ bool Search::isTimeUp() const {
     auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
         std::chrono::steady_clock::now() - startTime_).count();
     return elapsed >= timeLimit_;
+}
+
+bool Search::isSoftTimeUp() const {
+    if (softLimit_ <= 0) return false;
+    auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::steady_clock::now() - startTime_).count();
+    return elapsed >= softLimit_;
 }
 
 // ─── Gemini leaf evaluation ───────────────────────────────────────────────────
@@ -105,6 +113,30 @@ std::string Search::formatScore(int score, int /*ply*/) const {
 // ─── Quiescence search ────────────────────────────────────────────────────────
 int Search::quiescence(Board& b, int alpha, int beta, int ply) {
     ++nodes_;
+    if (ply > seldepth_) seldepth_ = ply;
+
+    // Syzygy WDL probe in quiescence (endgame positions)
+    if (!syzygyPath_.empty() && Syzygy::maxPieces() > 0) {
+        int pieceCount = popcount(b.allPieces());
+        if (pieceCount <= Syzygy::maxPieces() && b.halfMoveClock() == 0) {
+            auto wdl = Syzygy::probeWDL(
+                b.pieces(WHITE), b.pieces(BLACK),
+                b.pieces(KING),  b.pieces(QUEEN),
+                b.pieces(ROOK),  b.pieces(BISHOP),
+                b.pieces(KNIGHT),b.pieces(PAWN),
+                static_cast<unsigned>(b.halfMoveClock()),
+                static_cast<unsigned>(b.castlingRights()),
+                static_cast<unsigned>(b.epSquare() == SQ_NONE ? 0 : b.epSquare()),
+                b.sideToMove() == WHITE);
+            if (wdl != Syzygy::PROBE_FAILED) {
+                int tbScore = (wdl == Syzygy::PROBE_WIN)  ?  (MATE_SCORE - ply - 1) :
+                              (wdl == Syzygy::PROBE_LOSS) ? -(MATE_SCORE - ply - 1) : DRAW_SCORE;
+                if (tbScore >= beta) return beta;
+                if (tbScore > alpha) alpha = tbScore;
+                return alpha;
+            }
+        }
+    }
 
     int standPat = b.staticEval();
     if (standPat >= beta) return beta;
@@ -116,7 +148,7 @@ int Search::quiescence(Board& b, int alpha, int beta, int ply) {
     MoveGenerator::scoreMoves(ml, b);
 
     for (auto& sm : ml) {
-        // Delta pruning
+        // Delta pruning: skip captures that can't possibly raise alpha
         Piece cap = b.pieceOn(moveTo(sm.move));
         int capVal = (cap != NO_PIECE) ? PIECE_VALUE[cap > 8 ? cap - 8 : cap] : 0;
         if (standPat + capVal + 200 < alpha) continue;
@@ -138,16 +170,22 @@ int Search::quiescence(Board& b, int alpha, int beta, int ply) {
     return alpha;
 }
 
-// ─── Alpha-Beta with all Peace Protocol hooks ─────────────────────────────────
-int Search::alphaBeta(Board& b, int depth, int alpha, int beta, int ply, bool isPV) {
+// ─── Alpha-Beta with all Phase 2 enhancements ────────────────────────────────
+//
+// excludedMove: when non-zero the move is skipped from the move list; used by
+// the singular extension probe to check whether a TT move stands alone.
+//
+int Search::alphaBeta(Board& b, int depth, int alpha, int beta, int ply, bool isPV,
+                      Move excludedMove) {
     if (stop_.load() || isTimeUp()) return 0;
 
     ++nodes_;
+    if (ply > seldepth_) seldepth_ = ply;
 
     // ── TT probe ───────────────────────────────────────────────────────────
     TTEntry tte;
     Move ttMove = 0;
-    bool ttHit = tt_.probe(b.zobristKey(), tte);
+    bool ttHit = !excludedMove && tt_.probe(b.zobristKey(), tte);
     if (ttHit) {
         ttMove = tte.best;
         int ttScore = TranspositionTable::scoreFromTT(tte.score, ply);
@@ -158,9 +196,35 @@ int Search::alphaBeta(Board& b, int depth, int alpha, int beta, int ply, bool is
         }
     }
 
-    // ── Transformer leaf evaluation (Peace Protocol / GPU hook) ────────────
-    // At shallow depths with quiet positions, delegate to Gemini for
-    // strategic evaluation instead of pure static eval.
+    // ── Syzygy probe (main search, endgame positions) ──────────────────────
+    if (!excludedMove && !syzygyPath_.empty() && Syzygy::maxPieces() > 0) {
+        int pieceCount = popcount(b.allPieces());
+        if (pieceCount <= Syzygy::maxPieces() && b.halfMoveClock() == 0) {
+            auto wdl = Syzygy::probeWDL(
+                b.pieces(WHITE), b.pieces(BLACK),
+                b.pieces(KING),  b.pieces(QUEEN),
+                b.pieces(ROOK),  b.pieces(BISHOP),
+                b.pieces(KNIGHT),b.pieces(PAWN),
+                static_cast<unsigned>(b.halfMoveClock()),
+                static_cast<unsigned>(b.castlingRights()),
+                static_cast<unsigned>(b.epSquare() == SQ_NONE ? 0 : b.epSquare()),
+                b.sideToMove() == WHITE);
+            if (wdl != Syzygy::PROBE_FAILED) {
+                int tbScore = (wdl == Syzygy::PROBE_WIN)  ?  (MATE_SCORE - ply - 1) :
+                              (wdl == Syzygy::PROBE_LOSS) ? -(MATE_SCORE - ply - 1) : DRAW_SCORE;
+                TTBound tbBound = (wdl == Syzygy::PROBE_WIN)  ? TT_LOWER :
+                                  (wdl == Syzygy::PROBE_LOSS) ? TT_UPPER  : TT_EXACT;
+                tt_.store(b.zobristKey(), TranspositionTable::scoreToTT(tbScore, ply),
+                          tbBound, depth, 0, static_cast<uint8_t>(rootDepth_));
+                if (tbBound == TT_EXACT) return tbScore;
+                if (tbBound == TT_LOWER && tbScore >= beta) return tbScore;
+                if (tbBound == TT_UPPER && tbScore <= alpha) return tbScore;
+                if (tbBound == TT_LOWER && tbScore > alpha) alpha = tbScore;
+            }
+        }
+    }
+
+    // ── Leaf / quiescence ──────────────────────────────────────────────────
     if (depth <= 0) {
         if (depth == 0 && b.isQuiet() && evalCb_) {
             return geminiLeafEval(b);
@@ -168,21 +232,73 @@ int Search::alphaBeta(Board& b, int depth, int alpha, int beta, int ply, bool is
         return quiescence(b, alpha, beta, ply);
     }
 
-    // ── Null-Move Pruning ──────────────────────────────────────────────────
+    // ── Check detection ────────────────────────────────────────────────────
     bool inCheck = b.isInCheck();
-    if (!isPV && !inCheck && depth >= 3) {
-        // Skip null move if few pieces remain (zugzwang risk)
+
+    // ── Lazy static evaluation (computed once, used by RFP + futility) ─────
+    // Sentinel value: UNKNOWN_SCORE means "not yet computed".
+    int eval = UNKNOWN_SCORE;
+    auto getEval = [&]() -> int {
+        if (eval == UNKNOWN_SCORE) eval = b.staticEval();
+        return eval;
+    };
+
+    // ── Reverse Futility Pruning (static null-move) ─────────────────────────
+    // At non-PV nodes with no check and no exclusion, if our static eval already
+    // exceeds beta by a depth-scaled margin the position is very likely a fail-high
+    // regardless of what moves we search: return early.
+    if (!isPV && !inCheck && !excludedMove && depth <= 6) {
+        if (getEval() - RFP_MARGIN * depth >= beta)
+            return getEval();
+    }
+
+    // ── Null-Move Pruning (adaptive R = 2 / 3) ─────────────────────────────
+    if (!isPV && !inCheck && !excludedMove && depth >= NMP_MIN_DEPTH) {
+        // Skip null move in endgame-like positions to avoid zugzwang
         int nonPawnMat = 0;
         Color c = b.sideToMove();
         for (PieceType pt : {KNIGHT, BISHOP, ROOK, QUEEN})
             nonPawnMat += PIECE_VALUE[pt] * popcount(b.pieces(c, pt));
         if (nonPawnMat > 300) {
-            // Make a "null" move (just flip side)
-            Move nullM = makeMove(SQ_NONE, SQ_NONE);
-            b.makeMove(nullM);
-            int nullScore = -alphaBeta(b, depth - 3, -beta, -beta + 1, ply + 1, false);
-            b.unmakeMove(nullM);
+            int R = (depth >= 6) ? 3 : 2;   // adaptive reduction
+            b.makeNullMove();
+            int nullScore = -alphaBeta(b, depth - R - 1, -beta, -beta + 1, ply + 1, false);
+            b.unmakeNullMove();
             if (nullScore >= beta) return beta;
+        }
+    }
+
+    // ── Internal Iterative Deepening (IID) ─────────────────────────────────
+    // When we are on a PV node without a TT move and the depth is sufficient,
+    // run a shallower search first to populate the TT so we get a good move
+    // to search first in the full-depth iteration.
+    if (isPV && depth >= IID_MIN_DEPTH && !ttMove && !excludedMove) {
+        alphaBeta(b, depth - 2, alpha, beta, ply, true);
+        TTEntry iidTTE;
+        if (tt_.probe(b.zobristKey(), iidTTE) && iidTTE.best != 0)
+            ttMove = iidTTE.best;
+    }
+
+    // ── Singular Extension check ────────────────────────────────────────────
+    // Before generating moves, probe whether the TT move is singular: if no
+    // other move exceeds ttScore - margin we extend the TT move by one ply.
+    bool singularExt = false;
+    if (ply > 0 && !excludedMove && ttHit && ttMove != 0 && depth >= SING_MIN_DEPTH &&
+        tte.depth >= depth - 3 && tte.bound == TT_LOWER && !inCheck) {
+        int ttScore = TranspositionTable::scoreFromTT(tte.score, ply);
+        // Only consider positions far from mate
+        if (ttScore > -MATE_SCORE + 500 && ttScore < MATE_SCORE - 500) {
+            int singBeta  = ttScore - depth * 2;
+            int singDepth = (depth - 1) / 2;
+            int singScore = alphaBeta(b, singDepth, singBeta - 1, singBeta,
+                                      ply, false, ttMove);
+            if (singScore < singBeta) {
+                // TT move is singular: extend it
+                singularExt = true;
+            } else if (singBeta >= beta) {
+                // Multi-cut: multiple moves seem to beat beta, prune early
+                return singBeta;
+            }
         }
     }
 
@@ -192,9 +308,10 @@ int Search::alphaBeta(Board& b, int depth, int alpha, int beta, int ply, bool is
 
     // Apply history heuristic to quiet moves
     Color c = b.sideToMove();
-    for (auto& sm : ml)
+    for (auto& sm : ml) {
         if (!isCapture(sm.move) && !isPromotion(sm.move))
             sm.score += scoreHistory(sm.move, c);
+    }
 
     // Killers
     for (auto& sm : ml) {
@@ -220,6 +337,9 @@ int Search::alphaBeta(Board& b, int depth, int alpha, int beta, int ply, bool is
     int  moveCount = 0;
 
     for (auto& sm : ml) {
+        // Skip excluded move for singular extension search
+        if (sm.move == excludedMove) continue;
+
         b.makeMove(sm.move);
         // Verify legality
         Color prev = static_cast<Color>(1 - b.sideToMove());
@@ -230,11 +350,26 @@ int Search::alphaBeta(Board& b, int depth, int alpha, int beta, int ply, bool is
         }
         ++moveCount;
 
-        // ── Late Move Reductions (LMR) ─────────────────────────────────
-        int newDepth = depth - 1;
-        int score;
         bool isQuiet = !isCapture(sm.move) && !isPromotion(sm.move);
 
+        // ── Futility Pruning ─────────────────────────────────────────────
+        // At very shallow non-PV nodes, skip quiet moves whose static eval
+        // plus a generous margin cannot reach alpha.
+        if (!isPV && !inCheck && depth <= 2 && isQuiet && moveCount > 1) {
+            if (getEval() + FUTILITY_MARGIN * depth <= alpha) {
+                b.unmakeMove(sm.move);
+                continue;
+            }
+        }
+
+        // ── Extensions ──────────────────────────────────────────────────
+        int extension = 0;
+        if (singularExt && sm.move == ttMove) extension = 1;  // singular extension
+
+        int newDepth = depth - 1 + extension;
+
+        // ── Late Move Reductions (LMR) ─────────────────────────────────
+        int score;
         if (!isPV && moveCount > 3 && depth >= 3 && isQuiet && !inCheck) {
             int reduction = 1 + (depth > 6 ? 1 : 0) + (moveCount > 10 ? 1 : 0);
             int reduced = newDepth - reduction;
@@ -266,10 +401,11 @@ int Search::alphaBeta(Board& b, int depth, int alpha, int beta, int ply, bool is
                     updateKillers(sm.move, ply);
                     updateHistory(sm.move, c, depth);
                 }
-                tt_.store(b.zobristKey(),
-                          TranspositionTable::scoreToTT(score, ply),
-                          TT_LOWER, depth, bestMove,
-                          static_cast<uint8_t>(rootDepth_));
+                if (!excludedMove)
+                    tt_.store(b.zobristKey(),
+                              TranspositionTable::scoreToTT(score, ply),
+                              TT_LOWER, depth, bestMove,
+                              static_cast<uint8_t>(rootDepth_));
                 return beta;
             }
         }
@@ -278,10 +414,11 @@ int Search::alphaBeta(Board& b, int depth, int alpha, int beta, int ply, bool is
     if (moveCount == 0)
         return inCheck ? (-MATE_SCORE + ply) : DRAW_SCORE;
 
-    tt_.store(b.zobristKey(),
-              TranspositionTable::scoreToTT(bestScore, ply),
-              bound, depth, bestMove,
-              static_cast<uint8_t>(rootDepth_));
+    if (!excludedMove)
+        tt_.store(b.zobristKey(),
+                  TranspositionTable::scoreToTT(bestScore, ply),
+                  bound, depth, bestMove,
+                  static_cast<uint8_t>(rootDepth_));
     return bestScore;
 }
 
@@ -293,15 +430,17 @@ SearchInfo Search::iterativeDeepening(Board& b, const SearchLimits& limits) {
     int maxDepth = limits.depth;
     if (maxDepth < 1) maxDepth = 64;
 
-    int alpha = -INF_SCORE, beta = INF_SCORE;
+    Move lastBestMove = 0;
 
     for (int d = 1; d <= maxDepth; ++d) {
         if (stop_.load() || isTimeUp()) break;
 
         rootDepth_ = d;
+        seldepth_  = 0;
         tt_.newSearch();
 
-        // Aspiration window (widen if score falls outside)
+        // Aspiration windows (widen exponentially on fail)
+        int alpha, beta;
         int delta = 25;
         if (d >= 5) {
             alpha = info.score - delta;
@@ -327,10 +466,11 @@ SearchInfo Search::iterativeDeepening(Board& b, const SearchLimits& limits) {
         }
         if (stop_.load() || isTimeUp()) break;
 
-        info.depth  = d;
-        info.score  = score;
-        info.nodes  = nodes_;
-        info.hashfull = static_cast<int>(tt_.hashFull());
+        info.depth     = d;
+        info.seldepth  = seldepth_;
+        info.score     = score;
+        info.nodes     = nodes_;
+        info.hashfull  = static_cast<int>(tt_.hashFull());
         info.scoreString = formatScore(score, 0);
 
         // Extract PV
@@ -340,6 +480,15 @@ SearchInfo Search::iterativeDeepening(Board& b, const SearchLimits& limits) {
 
         // Report info line
         if (infoCb_) infoCb_(info);
+
+        // Soft-time check: stop between depths once soft limit is reached
+        if (!limits.infinite && isSoftTimeUp()) break;
+
+        // Panic extension: if the best move changed, spend a bit more time
+        if (lastBestMove != 0 && info.bestMove != lastBestMove && d > 4) {
+            softLimit_ = static_cast<int>(softLimit_ * 1.3);
+        }
+        lastBestMove = info.bestMove;
     }
     return info;
 }
@@ -347,23 +496,39 @@ SearchInfo Search::iterativeDeepening(Board& b, const SearchLimits& limits) {
 // ─── Public startSearch ───────────────────────────────────────────────────────
 SearchInfo Search::startSearch(Board& b, const SearchLimits& limits) {
     stop_.store(false);
-    nodes_ = 0;
+    nodes_    = 0;
+    seldepth_ = 0;
     startTime_ = std::chrono::steady_clock::now();
     std::memset(killers_.data(), 0, sizeof(killers_));
     for (auto& c : history_) for (auto& row : c) row.fill(0);
 
-    // Calculate time limit
+    // ── Time management ────────────────────────────────────────────────────
+    softLimit_ = 0;
+    timeLimit_ = 0;
+
     if (limits.movetime > 0) {
+        // Fixed movetime: use it as both soft and hard limit
         timeLimit_ = limits.movetime;
+        softLimit_ = limits.movetime;
     } else if (limits.wtime > 0 || limits.btime > 0) {
         int myTime = (b.sideToMove() == WHITE) ? limits.wtime : limits.btime;
         int myInc  = (b.sideToMove() == WHITE) ? limits.winc  : limits.binc;
-        int moves  = (limits.movestogo > 0) ? limits.movestogo : 30;
-        timeLimit_  = myTime / moves + myInc / 2;
-        timeLimit_  = std::max(timeLimit_, 50);
-    } else {
-        timeLimit_ = 0; // unlimited
+
+        // Estimate moves remaining; movestogo=1 means use almost all time
+        int moves = (limits.movestogo > 0) ? limits.movestogo : 30;
+
+        // Soft target: time per move plus most of the increment
+        softLimit_ = myTime / moves + myInc * 3 / 4;
+        softLimit_ = std::max(softLimit_, 20);
+
+        // Hard limit: never exceed half the remaining clock to avoid time forfeits;
+        // allow up to 5x soft limit for complex positions (e.g. when we are in time
+        // trouble but must complete a critical depth).
+        int hardLimit = std::min(myTime / 2, softLimit_ * 5);
+        timeLimit_    = std::max(hardLimit, softLimit_);
+        timeLimit_    = std::max(timeLimit_, 50);
     }
+    // limits.infinite or limits.depth-only: both limits stay 0 (no time limit)
 
     return iterativeDeepening(b, limits);
 }

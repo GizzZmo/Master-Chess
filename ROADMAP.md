@@ -27,19 +27,19 @@ The foundational chess engine is fully implemented and tested.
 
 ---
 
-## Phase 2 — Search Improvements 🔄
+## Phase 2 — Search Improvements (✅ Complete)
 
 Strengthen the classical search to reduce tactical errors and improve time usage.
 
-- Null-move pruning (R=2/3 adaptive)
-- Late move reductions (LMR)
-- Futility pruning and reverse futility pruning
-- Aspiration windows in iterative deepening
-- Internal iterative deepening (IID) when no TT move is available
-- Delta pruning in quiescence search
-- Singular extension and multi-cut pruning
-- Improved time management: panic time, increment usage, movestogo handling
-- Syzygy endgame tablebase probing (via `fathom`)
+- ✅ Null-move pruning (R=2/3 adaptive) — also fixed critical `unmakeMove` capture-restore bug
+- ✅ Late move reductions (LMR)
+- ✅ Futility pruning and reverse futility pruning
+- ✅ Aspiration windows in iterative deepening
+- ✅ Internal iterative deepening (IID) when no TT move is available
+- ✅ Delta pruning in quiescence search
+- ✅ Singular extension and multi-cut pruning
+- ✅ Improved time management: soft/hard limits, panic time, increment usage, movestogo handling
+- ✅ Syzygy endgame tablebase probing infrastructure (`USE_SYZYGY` CMake option + fathom stub)
 
 ---
 
@@ -107,6 +107,7 @@ Long-term aspirations once the engine is competitive.
 | Version | Description |
 |---------|-------------|
 | 1.0.0 | Initial release — full Phase 1 feature set |
+| 1.1.0 | Phase 2 complete — all search improvements, capture-restore bug fix |
 
 ---
 

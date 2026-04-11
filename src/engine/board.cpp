@@ -343,6 +343,41 @@ void Board::makeMove(Move m) {
     if (stm_ == WHITE) ++fullMove_;
 }
 
+// ─── Null-move make / unmake ──────────────────────────────────────────────────
+//
+// Passes the turn to the opponent without moving any piece.
+// Used by null-move pruning in the search; avoids the UB of routing through
+// makeMove with SQ_NONE squares.
+//
+void Board::makeNullMove() {
+    history_.push_back(state_);
+    moveHistory_.push_back(0);          // 0 marks a null move in the history
+
+    // Remove the en-passant square from the Zobrist key before clearing it
+    if (state_.epSquare != SQ_NONE) {
+        state_.zobristKey ^= ZOBRIST_EP[fileOf(state_.epSquare)];
+        state_.epSquare = SQ_NONE;
+    }
+
+    state_.captured = NO_PIECE;
+    ++state_.halfMoveClock;
+
+    // Flip side to move
+    stm_ = static_cast<Color>(1 - stm_);
+    state_.zobristKey ^= ZOBRIST_STM;
+
+    if (stm_ == WHITE) ++fullMove_;
+}
+
+void Board::unmakeNullMove() {
+    stm_ = static_cast<Color>(1 - stm_);
+    if (stm_ == BLACK) --fullMove_;
+
+    state_ = history_.back();
+    history_.pop_back();
+    moveHistory_.pop_back();
+}
+
 void Board::unmakeMove(Move m) {
     stm_ = static_cast<Color>(1 - stm_);
     if (stm_ == BLACK) --fullMove_;
@@ -372,16 +407,17 @@ void Board::unmakeMove(Move m) {
     // Move piece back
     movePiece(to, from);
 
-    // Restore capture
-    StateInfo& prev = history_.back();
+    // Restore capture: use state_.captured (set during makeMove for this move),
+    // not history_.back().captured (which belongs to the previous move).
+    Piece cap = state_.captured;
     if (flag == EP_CAPTURE) {
         Square capSq = static_cast<Square>(to + (stm_ == WHITE ? -8 : 8));
-        putPiece(prev.captured, capSq);
-    } else if (isCapture(m) && prev.captured != NO_PIECE) {
-        putPiece(prev.captured, to);
+        putPiece(cap, capSq);
+    } else if (isCapture(m) && cap != NO_PIECE) {
+        putPiece(cap, to);
     }
 
-    state_ = prev;
+    state_ = history_.back();
     history_.pop_back();
     moveHistory_.pop_back();
 }

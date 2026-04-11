@@ -110,19 +110,12 @@ CMakeFiles/master-chess.dir/src/engine/bitboard.cpp.o: /home/runner/work/Master-
   /usr/include/x86_64-linux-gnu/bits/long-double.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
-  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
-  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
@@ -154,8 +147,6 @@ CMakeFiles/master-chess.dir/src/engine/bitboard.cpp.o: /home/runner/work/Master-
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
@@ -290,7 +281,6 @@ CMakeFiles/master-chess.dir/src/engine/board.cpp.o: /home/runner/work/Master-Che
   /usr/include/c++/13/random \
   /usr/include/c++/13/sstream \
   /usr/include/c++/13/stdexcept \
-  /usr/include/c++/13/stdlib.h \
   /usr/include/c++/13/streambuf \
   /usr/include/c++/13/string \
   /usr/include/c++/13/string_view \
@@ -355,22 +345,13 @@ CMakeFiles/master-chess.dir/src/engine/board.cpp.o: /home/runner/work/Master-Che
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
-  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
-  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
-  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
-  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
@@ -408,8 +389,6 @@ CMakeFiles/master-chess.dir/src/engine/board.cpp.o: /home/runner/work/Master-Che
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/atomic_word.h \
@@ -430,15 +409,9 @@ CMakeFiles/master-chess.dir/src/engine/board.cpp.o: /home/runner/work/Master-Che
   /usr/include/x86_64-linux-gnu/sys/select.h \
   /usr/include/x86_64-linux-gnu/sys/single_threaded.h \
   /usr/include/x86_64-linux-gnu/sys/types.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/emmintrin.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/mm_malloc.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/mmintrin.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/mwaitintrin.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/pmmintrin.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/xmmintrin.h
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
 
 CMakeFiles/master-chess.dir/src/engine/main.cpp.o: /home/runner/work/Master-Chess/Master-Chess/src/engine/main.cpp \
   /home/runner/work/Master-Chess/Master-Chess/src/engine/bitboard.h \
@@ -659,21 +632,14 @@ CMakeFiles/master-chess.dir/src/engine/main.cpp.o: /home/runner/work/Master-Ches
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
-  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
-  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/semaphore.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/syscall.h \
@@ -710,14 +676,10 @@ CMakeFiles/master-chess.dir/src/engine/main.cpp.o: /home/runner/work/Master-Ches
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
   /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/unistd-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
@@ -876,19 +838,12 @@ CMakeFiles/master-chess.dir/src/engine/movegen.cpp.o: /home/runner/work/Master-C
   /usr/include/x86_64-linux-gnu/bits/long-double.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
-  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
-  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
@@ -920,8 +875,6 @@ CMakeFiles/master-chess.dir/src/engine/movegen.cpp.o: /home/runner/work/Master-C
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
@@ -942,6 +895,7 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o: /home/runner/work/Master-Ch
   /home/runner/work/Master-Chess/Master-Chess/src/engine/board.h \
   /home/runner/work/Master-Chess/Master-Chess/src/engine/movegen.h \
   /home/runner/work/Master-Chess/Master-Chess/src/engine/search.h \
+  /home/runner/work/Master-Chess/Master-Chess/src/engine/syzygy.h \
   /home/runner/work/Master-Chess/Master-Chess/src/engine/transposition.h \
   /home/runner/work/Master-Chess/Master-Chess/src/engine/types.h \
   /usr/include/alloca.h \
@@ -1153,22 +1107,13 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o: /home/runner/work/Master-Ch
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
-  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
-  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
-  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
-  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/syscall.h \
@@ -1205,14 +1150,10 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o: /home/runner/work/Master-Ch
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
   /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/unistd-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
@@ -1384,20 +1325,13 @@ CMakeFiles/master-chess.dir/src/engine/transposition.cpp.o: /home/runner/work/Ma
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
-  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
-  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/syscall.h \
@@ -1434,14 +1368,10 @@ CMakeFiles/master-chess.dir/src/engine/transposition.cpp.o: /home/runner/work/Ma
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
   /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/unistd-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h \
@@ -1688,21 +1618,14 @@ CMakeFiles/master-chess.dir/src/engine/uci.cpp.o: /home/runner/work/Master-Chess
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
-  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
-  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/semaphore.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/syscall.h \
@@ -1739,14 +1662,10 @@ CMakeFiles/master-chess.dir/src/engine/uci.cpp.o: /home/runner/work/Master-Chess
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
   /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/unistd-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
@@ -1789,6 +1708,8 @@ master-chess: /lib/x86_64-linux-gnu/libc.so.6 \
   /usr/lib/x86_64-linux-gnu/libm.so \
   /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o \
   /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o \
+  /usr/lib/gcc/x86_64-linux-gnu/13/libasan.so \
+  /usr/lib/gcc/x86_64-linux-gnu/13/libasan_preinit.o \
   /usr/lib/gcc/x86_64-linux-gnu/13/libgcc.a \
   /usr/lib/gcc/x86_64-linux-gnu/13/libgcc_s.so \
   /usr/lib/gcc/x86_64-linux-gnu/13/libstdc++.so \
@@ -1803,6 +1724,8 @@ master-chess: /lib/x86_64-linux-gnu/libc.so.6 \
 
 
 CMakeFiles/master-chess.dir/src/engine/uci.cpp.o:
+
+CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 
 CMakeFiles/master-chess.dir/src/engine/movegen.cpp.o:
 
@@ -1826,31 +1749,19 @@ CMakeFiles/master-chess.dir/src/engine/bitboard.cpp.o:
 
 /usr/include/c++/13/bits/unique_lock.h:
 
-/home/runner/work/Master-Chess/Master-Chess/src/engine/movegen.cpp:
+/home/runner/work/Master-Chess/Master-Chess/src/engine/syzygy.h:
 
-/usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h:
+/usr/include/c++/13/bits/postypes.h:
 
-/lib/x86_64-linux-gnu/libc.so.6:
+/usr/include/c++/13/cwctype:
 
-/usr/include/x86_64-linux-gnu/sys/time.h:
+/home/runner/work/Master-Chess/Master-Chess/src/engine/board.cpp:
 
-/usr/include/x86_64-linux-gnu/sys/syscall.h:
+/usr/include/c++/13/bits/concept_check.h:
 
-/usr/include/x86_64-linux-gnu/bits/xopen_lim.h:
+/usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h:
 
-/usr/include/x86_64-linux-gnu/bits/uio_lim.h:
-
-/usr/include/c++/13/algorithm:
-
-/usr/include/x86_64-linux-gnu/bits/syscall.h:
-
-/usr/include/x86_64-linux-gnu/bits/semaphore.h:
-
-/usr/include/x86_64-linux-gnu/bits/posix2_lim.h:
-
-/usr/include/x86_64-linux-gnu/bits/local_lim.h:
-
-/usr/include/x86_64-linux-gnu/bits/getopt_posix.h:
+/usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h:
 
 /usr/include/x86_64-linux-gnu/sys/cdefs.h:
 
@@ -1872,21 +1783,21 @@ CMakeFiles/master-chess.dir/src/engine/board.cpp.o:
 
 /usr/include/c++/13/bits/exception_ptr.h:
 
-CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
-
-/usr/include/x86_64-linux-gnu/bits/wchar2-decl.h:
-
-/usr/include/stdlib.h:
-
-/usr/include/c++/13/bits/locale_facets_nonio.tcc:
-
 /usr/include/c++/13/string_view:
 
 /usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
 
+/usr/include/x86_64-linux-gnu/bits/local_lim.h:
+
 /usr/include/x86_64-linux-gnu/bits/types/time_t.h:
 
 /usr/include/x86_64-linux-gnu/bits/waitflags.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/sigset_t.h:
+
+/usr/include/c++/13/bits/functional_hash.h:
+
+/usr/include/c++/13/bits/exception_defines.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/locale_t.h:
 
@@ -1897,6 +1808,8 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 /usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/clock_t.h:
+
+/usr/include/x86_64-linux-gnu/sys/syscall.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/wint_t.h:
 
@@ -1926,19 +1839,9 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 
 /usr/include/pthread.h:
 
-/usr/include/x86_64-linux-gnu/bits/posix_opt.h:
-
-/usr/include/c++/13/bits/chrono_io.h:
-
 /usr/include/x86_64-linux-gnu/bits/struct_mutex.h:
 
 /usr/include/features.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/sigset_t.h:
-
-/usr/include/c++/13/bits/functional_hash.h:
-
-/usr/include/c++/13/bits/exception_defines.h:
 
 /usr/include/x86_64-linux-gnu/gnu/stubs.h:
 
@@ -1946,15 +1849,11 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 
 /usr/include/x86_64-linux-gnu/bits/waitstatus.h:
 
-/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
-
 /usr/include/x86_64-linux-gnu/bits/stdio_lim.h:
 
 /usr/include/x86_64-linux-gnu/bits/long-double.h:
 
-/usr/include/x86_64-linux-gnu/c++/13/bits/messages_members.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdio2.h:
+/home/runner/work/Master-Chess/Master-Chess/src/engine/board.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdint-least.h:
 
@@ -1966,17 +1865,9 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 
 /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h:
 
-/usr/include/x86_64-linux-gnu/bits/getopt_core.h:
-
-/usr/include/x86_64-linux-gnu/sys/select.h:
-
 /usr/include/x86_64-linux-gnu/bits/locale.h:
 
 /usr/include/c++/13/bits/node_handle.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h:
-
-/usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h:
 
 /usr/lib/x86_64-linux-gnu/libgcc_s.so.1:
 
@@ -1992,13 +1883,11 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 
 /usr/include/c++/13/bits/atomic_base.h:
 
+/usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h:
+
 /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/emmintrin.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/mm_malloc.h:
 
 /usr/include/x86_64-linux-gnu/bits/floatn.h:
 
@@ -2008,19 +1897,21 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 
 /usr/include/locale.h:
 
+/usr/include/c++/13/bits/cxxabi_init_exception.h:
+
+/usr/include/c++/13/ostream:
+
 /usr/include/linux/errno.h:
-
-/usr/include/x86_64-linux-gnu/bits/wchar2.h:
-
-/usr/include/c++/13/bits/stringfwd.h:
-
-/usr/include/c++/13/bits/ranges_cmp.h:
 
 /home/runner/work/Master-Chess/Master-Chess/src/engine/uci.h:
 
 /usr/include/errno.h:
 
 /usr/include/c++/13/initializer_list:
+
+/usr/include/stdlib.h:
+
+/usr/include/c++/13/bits/locale_facets_nonio.tcc:
 
 /usr/include/c++/13/bits/chrono.h:
 
@@ -2040,11 +1931,15 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/opt_random.h:
 
-/usr/include/x86_64-linux-gnu/bits/stdlib.h:
-
 /usr/include/c++/13/functional:
 
 /usr/include/c++/13/bits/ostream_insert.h:
+
+/usr/lib/x86_64-linux-gnu/libm.so:
+
+/usr/include/c++/13/string:
+
+/usr/include/c++/13/bits/ranges_base.h:
 
 /usr/include/x86_64-linux-gnu/bits/fp-fast.h:
 
@@ -2056,6 +1951,8 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 
 /usr/include/c++/13/bits/hash_bytes.h:
 
+/usr/include/alloca.h:
+
 /usr/include/c++/13/bits/ranges_util.h:
 
 /usr/include/x86_64-linux-gnu/asm/unistd.h:
@@ -2064,13 +1961,7 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 
 /usr/include/wchar.h:
 
-/usr/include/x86_64-linux-gnu/bits/select2.h:
-
 /usr/include/c++/13/optional:
-
-/usr/include/c++/13/bits/postypes.h:
-
-/usr/include/c++/13/cwctype:
 
 /usr/include/c++/13/bits/cpp_type_traits.h:
 
@@ -2088,10 +1979,6 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 
 /usr/include/c++/13/bits/stl_vector.h:
 
-/usr/include/c++/13/bits/uses_allocator.h:
-
-/usr/include/c++/13/bits/basic_string.h:
-
 /usr/include/features-time64.h:
 
 /usr/include/x86_64-linux-gnu/bits/math-vector.h:
@@ -2101,6 +1988,8 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 /usr/include/c++/13/cerrno:
 
 /usr/include/c++/13/tr1/hypergeometric.tcc:
+
+/usr/include/x86_64-linux-gnu/bits/getopt_posix.h:
 
 /usr/include/c++/13/bits/localefwd.h:
 
@@ -2115,6 +2004,10 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 /usr/include/c++/13/type_traits:
 
 /usr/include/c++/13/bits/predefined_ops.h:
+
+/usr/include/c++/13/bits/basic_string.h:
+
+/usr/include/c++/13/bits/uses_allocator.h:
 
 /usr/include/c++/13/bits/invoke.h:
 
@@ -2138,27 +2031,19 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 
 /usr/include/x86_64-linux-gnu/asm/errno.h:
 
-/usr/include/c++/13/bits/specfun.h:
-
-/usr/include/x86_64-linux-gnu/bits/string_fortified.h:
-
-/usr/include/c++/13/bits/concept_check.h:
-
-/home/runner/work/Master-Chess/Master-Chess/src/engine/board.cpp:
-
 /usr/include/c++/13/bits/move.h:
 
 /usr/include/c++/13/bits/char_traits.h:
 
 /usr/include/c++/13/pstl/pstl_config.h:
 
-/usr/lib/x86_64-linux-gnu/libm.so:
+/usr/include/c++/13/bits/basic_ios.h:
 
-/usr/include/c++/13/string:
+/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h:
 
-/usr/include/c++/13/bits/ranges_base.h:
+/usr/include/c++/13/bits/stl_pair.h:
 
-/usr/include/x86_64-linux-gnu/bits/select-decl.h:
+/usr/include/c++/13/bits/std_thread.h:
 
 /usr/include/c++/13/bits/stl_iterator_base_types.h:
 
@@ -2182,11 +2067,13 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h:
 
-/usr/include/x86_64-linux-gnu/bits/stdio.h:
-
 /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
 
 /usr/include/c++/13/numbers:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h:
+
+/usr/include/c++/13/bits/requires_hosted.h:
 
 /usr/include/stdint.h:
 
@@ -2206,7 +2093,13 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 
 /usr/include/x86_64-linux-gnu/bits/typesizes.h:
 
+/usr/include/c++/13/bits/ranges_cmp.h:
+
+/usr/include/c++/13/bits/stringfwd.h:
+
 /usr/include/c++/13/bits/new_allocator.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/libasan_preinit.o:
 
 /usr/include/c++/13/debug/assertions.h:
 
@@ -2246,6 +2139,12 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
 
+/usr/include/c++/13/bits/basic_ios.tcc:
+
+/usr/include/c++/13/bits/max_size_type.h:
+
+/usr/include/c++/13/bits/random.h:
+
 /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h:
 
 /usr/include/c++/13/bits/random.tcc:
@@ -2276,9 +2175,13 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/atomic_word.h:
 
+/usr/include/x86_64-linux-gnu/c++/13/bits/messages_members.h:
+
 /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h:
 
 /usr/include/asm-generic/errno.h:
+
+/usr/include/c++/13/cwchar:
 
 /usr/include/c++/13/debug/debug.h:
 
@@ -2292,35 +2195,7 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 
 /usr/include/c++/13/bits/stl_algobase.h:
 
-/usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h:
-
-/usr/include/c++/13/bits/requires_hosted.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h:
-
-/home/runner/work/Master-Chess/Master-Chess/src/engine/board.h:
-
-/usr/include/c++/13/bits/basic_ios.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h:
-
-/usr/include/c++/13/bits/stl_pair.h:
-
-/usr/include/c++/13/bits/std_thread.h:
-
-/usr/include/c++/13/bits/basic_ios.tcc:
-
-/usr/include/c++/13/bits/max_size_type.h:
-
-/usr/include/c++/13/bits/random.h:
-
-/usr/include/c++/13/bits/cxxabi_init_exception.h:
-
-/usr/include/c++/13/ostream:
-
 /usr/include/c++/13/bits/enable_special_members.h:
-
-/usr/include/x86_64-linux-gnu/bits/unistd-decl.h:
 
 /usr/include/c++/13/bits/ptr_traits.h:
 
@@ -2332,11 +2207,15 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 
 /usr/include/c++/13/bits/locale_facets.tcc:
 
-/usr/lib/gcc/x86_64-linux-gnu/13/include/xmmintrin.h:
-
 /usr/include/ctype.h:
 
 /usr/include/c++/13/bits/nested_exception.h:
+
+/lib/x86_64-linux-gnu/libc.so.6:
+
+/usr/include/x86_64-linux-gnu/sys/time.h:
+
+/usr/include/c++/13/bits/specfun.h:
 
 /usr/include/c++/13/bits/sstream.tcc:
 
@@ -2360,11 +2239,15 @@ CMakeFiles/master-chess.dir/src/engine/search.cpp.o:
 
 /usr/include/c++/13/cmath:
 
+/usr/lib/gcc/x86_64-linux-gnu/13/libasan.so:
+
 /usr/include/c++/13/cstring:
 
 /usr/include/c++/13/ext/type_traits.h:
 
 /usr/include/c++/13/exception:
+
+/usr/include/x86_64-linux-gnu/bits/uio_lim.h:
 
 /usr/include/c++/13/ext/atomicity.h:
 
@@ -2396,9 +2279,7 @@ CMakeFiles/master-chess.dir/src/engine/transposition.cpp.o:
 
 /usr/include/c++/13/sstream:
 
-/usr/include/alloca.h:
-
-/usr/include/c++/13/stdlib.h:
+/usr/include/c++/13/streambuf:
 
 /usr/include/c++/13/tr1/bessel_function.tcc:
 
@@ -2408,13 +2289,11 @@ CMakeFiles/master-chess.dir/src/engine/transposition.cpp.o:
 
 /usr/include/c++/13/tr1/legendre_function.tcc:
 
-/usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h:
-
-/usr/include/c++/13/tr1/modified_bessel_func.tcc:
-
 /usr/include/c++/13/bits/uniform_int_dist.h:
 
 /usr/include/c++/13/tr1/poly_hermite.tcc:
+
+/usr/include/x86_64-linux-gnu/bits/semaphore.h:
 
 /usr/include/c++/13/tr1/poly_laguerre.tcc:
 
@@ -2432,10 +2311,6 @@ CMakeFiles/master-chess.dir/src/engine/transposition.cpp.o:
 
 /usr/include/time.h:
 
-/usr/include/x86_64-linux-gnu/c++/13/bits/time_members.h:
-
-/usr/include/wctype.h:
-
 /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h:
 
 /usr/include/x86_64-linux-gnu/bits/fp-logb.h:
@@ -2450,13 +2325,11 @@ CMakeFiles/master-chess.dir/src/engine/transposition.cpp.o:
 
 /usr/include/unistd.h:
 
+/home/runner/work/Master-Chess/Master-Chess/src/engine/movegen.cpp:
+
 /usr/include/c++/13/compare:
 
 /usr/include/x86_64-linux-gnu/bits/setjmp.h:
-
-/usr/include/c++/13/cwchar:
-
-/usr/include/x86_64-linux-gnu/bits/strings_fortified.h:
 
 /lib/x86_64-linux-gnu/libm.so.6:
 
@@ -2474,29 +2347,17 @@ CMakeFiles/master-chess.dir/src/engine/transposition.cpp.o:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/ctype_base.h:
 
-/usr/include/x86_64-linux-gnu/bits/stdio2-decl.h:
-
 /usr/include/c++/13/bits/algorithmfwd.h:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/ctype_inline.h:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:
 
-/usr/include/x86_64-linux-gnu/bits/unistd.h:
-
 /usr/include/x86_64-linux-gnu/bits/types/struct___jmp_buf_tag.h:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/gthr.h:
 
 /usr/include/x86_64-linux-gnu/sys/single_threaded.h:
-
-/usr/include/c++/13/streambuf:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/mmintrin.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/mwaitintrin.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/pmmintrin.h:
 
 /home/runner/work/Master-Chess/Master-Chess/src/engine/search.h:
 
@@ -2515,6 +2376,10 @@ CMakeFiles/master-chess.dir/src/engine/transposition.cpp.o:
 /usr/include/x86_64-linux-gnu/bits/posix1_lim.h:
 
 /usr/include/c++/13/bits/atomic_timed_wait.h:
+
+/usr/include/c++/13/bits/chrono_io.h:
+
+/usr/include/x86_64-linux-gnu/bits/posix_opt.h:
 
 /usr/include/c++/13/bits/hashtable.h:
 
@@ -2541,6 +2406,10 @@ CMakeFiles/master-chess.dir/src/engine/transposition.cpp.o:
 /usr/include/c++/13/span:
 
 /usr/include/c++/13/bits/unordered_map.h:
+
+/usr/include/c++/13/algorithm:
+
+/usr/include/x86_64-linux-gnu/bits/syscall.h:
 
 /usr/include/c++/13/ctime:
 
@@ -2572,6 +2441,24 @@ CMakeFiles/master-chess.dir/src/engine/transposition.cpp.o:
 
 /usr/include/syscall.h:
 
+/usr/include/c++/13/tr1/modified_bessel_func.tcc:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h:
+
 /usr/include/x86_64-linux-gnu/bits/confname.h:
 
 /usr/include/x86_64-linux-gnu/bits/environments.h:
+
+/usr/include/x86_64-linux-gnu/sys/select.h:
+
+/usr/include/x86_64-linux-gnu/bits/getopt_core.h:
+
+/usr/include/x86_64-linux-gnu/bits/posix2_lim.h:
+
+/usr/include/x86_64-linux-gnu/bits/xopen_lim.h:
+
+/usr/include/wctype.h:
+
+/usr/include/x86_64-linux-gnu/c++/13/bits/time_members.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h:
