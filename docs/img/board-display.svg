@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380">
+  <defs>
+    <style>
+      .bg        { fill: #1e1e2e; }
+      .title-bar { fill: #313244; }
+      .dot-close { fill: #f38ba8; }
+      .dot-min   { fill: #f9e2af; }
+      .dot-max   { fill: #a6e3a1; }
+      .text      { font-family: 'Fira Mono', 'Cascadia Code', 'Courier New', monospace; font-size: 13px; fill: #cdd6f4; }
+      .prompt    { fill: #89dceb; }
+      .cmd       { fill: #cba6f7; }
+      .border    { fill: #6c7086; }
+      .white-p   { fill: #f9e2af; font-weight: bold; }
+      .black-p   { fill: #89b4fa; font-weight: bold; }
+      .coord     { fill: #a6adc8; }
+      .fen-label { fill: #a6e3a1; }
+      .fen-value { fill: #cdd6f4; }
+      .title-text{ font-family: 'Fira Mono', 'Cascadia Code', 'Courier New', monospace; font-size: 12px; fill: #a6adc8; }
+    </style>
+  </defs>
+
+  <!-- Window background -->
+  <rect width="600" height="380" rx="10" class="bg"/>
+
+  <!-- Title bar -->
+  <rect width="600" height="36" rx="10" class="title-bar"/>
+  <rect y="18" width="600" height="18" class="title-bar"/>
+  <circle cx="20" cy="18" r="6" class="dot-close"/>
+  <circle cx="40" cy="18" r="6" class="dot-min"/>
+  <circle cx="60" cy="18" r="6" class="dot-max"/>
+  <text x="300" y="23" text-anchor="middle" class="title-text">master-chess — board display (d)</text>
+
+  <!-- Prompt + command -->
+  <text x="16" y="64" class="text"><tspan class="prompt">$ </tspan><tspan class="cmd">position startpos</tspan><tspan class="text">  →  </tspan><tspan class="cmd">d</tspan></text>
+
+  <!-- Board grid (monospaced board) -->
+  <!-- Row 8 -->
+  <text x="16" y="90"  class="text border">  +---+---+---+---+---+---+---+---+</text>
+  <text x="16" y="106" class="text"><tspan class="coord">8 </tspan><tspan class="border">|</tspan><tspan class="black-p"> r </tspan><tspan class="border">|</tspan><tspan class="black-p"> n </tspan><tspan class="border">|</tspan><tspan class="black-p"> b </tspan><tspan class="border">|</tspan><tspan class="black-p"> q </tspan><tspan class="border">|</tspan><tspan class="black-p"> k </tspan><tspan class="border">|</tspan><tspan class="black-p"> b </tspan><tspan class="border">|</tspan><tspan class="black-p"> n </tspan><tspan class="border">|</tspan><tspan class="black-p"> r </tspan><tspan class="border">|</tspan></text>
+  <text x="16" y="122" class="text border">  +---+---+---+---+---+---+---+---+</text>
+  <text x="16" y="138" class="text"><tspan class="coord">7 </tspan><tspan class="border">|</tspan><tspan class="black-p"> p </tspan><tspan class="border">|</tspan><tspan class="black-p"> p </tspan><tspan class="border">|</tspan><tspan class="black-p"> p </tspan><tspan class="border">|</tspan><tspan class="black-p"> p </tspan><tspan class="border">|</tspan><tspan class="black-p"> p </tspan><tspan class="border">|</tspan><tspan class="black-p"> p </tspan><tspan class="border">|</tspan><tspan class="black-p"> p </tspan><tspan class="border">|</tspan><tspan class="black-p"> p </tspan><tspan class="border">|</tspan></text>
+  <text x="16" y="154" class="text border">  +---+---+---+---+---+---+---+---+</text>
+  <text x="16" y="170" class="text"><tspan class="coord">6 </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan></text>
+  <text x="16" y="186" class="text border">  +---+---+---+---+---+---+---+---+</text>
+  <text x="16" y="202" class="text"><tspan class="coord">5 </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan></text>
+  <text x="16" y="218" class="text border">  +---+---+---+---+---+---+---+---+</text>
+  <text x="16" y="234" class="text"><tspan class="coord">4 </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan></text>
+  <text x="16" y="250" class="text border">  +---+---+---+---+---+---+---+---+</text>
+  <text x="16" y="266" class="text"><tspan class="coord">3 </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan><tspan class="text"> . </tspan><tspan class="border">|</tspan></text>
+  <text x="16" y="282" class="text border">  +---+---+---+---+---+---+---+---+</text>
+  <text x="16" y="298" class="text"><tspan class="coord">2 </tspan><tspan class="border">|</tspan><tspan class="white-p"> P </tspan><tspan class="border">|</tspan><tspan class="white-p"> P </tspan><tspan class="border">|</tspan><tspan class="white-p"> P </tspan><tspan class="border">|</tspan><tspan class="white-p"> P </tspan><tspan class="border">|</tspan><tspan class="white-p"> P </tspan><tspan class="border">|</tspan><tspan class="white-p"> P </tspan><tspan class="border">|</tspan><tspan class="white-p"> P </tspan><tspan class="border">|</tspan><tspan class="white-p"> P </tspan><tspan class="border">|</tspan></text>
+  <text x="16" y="314" class="text border">  +---+---+---+---+---+---+---+---+</text>
+  <text x="16" y="330" class="text"><tspan class="coord">1 </tspan><tspan class="border">|</tspan><tspan class="white-p"> R </tspan><tspan class="border">|</tspan><tspan class="white-p"> N </tspan><tspan class="border">|</tspan><tspan class="white-p"> B </tspan><tspan class="border">|</tspan><tspan class="white-p"> Q </tspan><tspan class="border">|</tspan><tspan class="white-p"> K </tspan><tspan class="border">|</tspan><tspan class="white-p"> B </tspan><tspan class="border">|</tspan><tspan class="white-p"> N </tspan><tspan class="border">|</tspan><tspan class="white-p"> R </tspan><tspan class="border">|</tspan></text>
+  <text x="16" y="346" class="text border">  +---+---+---+---+---+---+---+---+</text>
+  <text x="16" y="362" class="text coord">    a   b   c   d   e   f   g   h</text>
+  <!-- FEN line -->
+  <text x="16" y="376" class="text"><tspan class="fen-label" font-size="11">FEN: </tspan><tspan class="fen-value" font-size="11">rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1</tspan></text>
+</svg>
