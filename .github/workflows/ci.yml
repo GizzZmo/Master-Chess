@@ -1,0 +1,220 @@
+name: CI – Build, Test & Artifacts
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  # ─── Build & Test on every platform ─────────────────────────────────────────
+  build-and-test:
+    name: Build & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            artifact_name: master-chess-linux
+            # Single-config generator; binary lands in build/
+            binary_path: build/master-chess
+            archive_cmd: tar -czf master-chess-linux.tar.gz -C build master-chess
+            archive_file: master-chess-linux.tar.gz
+
+          - os: macos-latest
+            artifact_name: master-chess-macos
+            binary_path: build/master-chess
+            archive_cmd: tar -czf master-chess-macos.tar.gz -C build master-chess
+            archive_file: master-chess-macos.tar.gz
+
+          - os: windows-latest
+            artifact_name: master-chess-windows
+            # MSVC multi-config generator puts the binary under build/Release/
+            binary_path: build/Release/master-chess.exe
+            archive_cmd: Compress-Archive -Path build/Release/master-chess.exe -DestinationPath master-chess-windows.zip
+            archive_file: master-chess-windows.zip
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure (Release)
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Run unit tests
+        run: ctest --test-dir build --build-config Release --output-on-failure
+
+      - name: Create release archive (Linux / macOS)
+        if: runner.os != 'Windows'
+        run: ${{ matrix.archive_cmd }}
+
+      - name: Create release archive (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ${{ matrix.archive_cmd }}
+
+      - name: Upload binary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: ${{ matrix.binary_path }}
+          if-no-files-found: error
+
+      - name: Upload release archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.archive_file }}
+          path: ${{ matrix.archive_file }}
+          if-no-files-found: error
+
+  # ─── Generate engine output screenshots ──────────────────────────────────────
+  screenshots:
+    name: Generate Engine Screenshots
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build engine (Release)
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel
+
+      - name: Capture UCI session output
+        run: |
+          mkdir -p screenshots
+
+          # Basic UCI handshake + depth-6 search from starting position
+          printf 'uci\nisready\nposition startpos\ngo depth 6\nquit\n' \
+            | timeout 60 ./build/master-chess 2>&1 \
+            | tee screenshots/uci_session.txt
+
+          # Tactical position – Black king a6, White king c6, White queen b3 (White to move)
+          printf 'uci\nisready\nposition fen 8/8/k1K5/8/8/1Q6/8/8 w - - 0 1\ngo depth 4\nquit\n' \
+            | timeout 60 ./build/master-chess 2>&1 \
+            | tee screenshots/mate_search.txt
+
+          echo "--- captured output ---"
+          echo "=== uci_session.txt ===" && cat screenshots/uci_session.txt
+          echo "=== mate_search.txt ===" && cat screenshots/mate_search.txt
+
+      - name: Install Python deps for screenshot rendering
+        run: pip install Pillow
+
+      - name: Render terminal screenshots as PNG
+        shell: python
+        run: |
+          from PIL import Image, ImageDraw, ImageFont
+          import os, sys
+
+          BG        = (30, 30, 30)
+          FG        = (204, 204, 204)
+          TITLE_FG  = (97, 175, 239)
+          PADDING   = 18
+          FONT_SIZE = 14
+
+          # Try to use a monospace font available on the runner
+          FONT_PATHS = [
+              "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+              "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
+              "/usr/share/fonts/truetype/ubuntu/UbuntuMono-R.ttf",
+          ]
+          font = None
+          for fp in FONT_PATHS:
+              if os.path.exists(fp):
+                  try:
+                      font = ImageFont.truetype(fp, FONT_SIZE)
+                      break
+                  except Exception:
+                      pass
+          if font is None:
+              font = ImageFont.load_default()
+
+          def render(txt_path: str, png_path: str, title: str) -> None:
+              with open(txt_path, encoding="utf-8", errors="replace") as f:
+                  lines = f.read().splitlines()
+
+              # Measure dimensions
+              dummy = Image.new("RGB", (1, 1))
+              draw  = ImageDraw.Draw(dummy)
+              line_h = font.getbbox("Ag")[3] + 2
+              widths = [draw.textlength(l, font=font) for l in lines]
+              max_w  = max(widths) if widths else 400
+              img_w  = int(max_w) + PADDING * 2
+              img_h  = line_h * (len(lines) + 2) + PADDING * 2  # +2 for title row
+
+              img  = Image.new("RGB", (img_w, img_h), BG)
+              draw = ImageDraw.Draw(img)
+
+              # Title bar
+              draw.text((PADDING, PADDING), f"● {title}", fill=TITLE_FG, font=font)
+              draw.line([(0, PADDING + line_h + 4), (img_w, PADDING + line_h + 4)],
+                        fill=(60, 60, 60), width=1)
+
+              y = PADDING + line_h + 8
+              for line in lines:
+                  draw.text((PADDING, y), line, fill=FG, font=font)
+                  y += line_h
+
+              img.save(png_path)
+              print(f"Saved {png_path}  ({img_w}×{img_h})")
+
+          render("screenshots/uci_session.txt",
+                 "screenshots/uci_session.png",
+                 "MasterChess – UCI session (depth 6)")
+
+          render("screenshots/mate_search.txt",
+                 "screenshots/mate_search.png",
+                 "MasterChess – Mate-in-2 search")
+
+      - name: Upload screenshots artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots/
+          if-no-files-found: error
+
+  # ─── Bundle all release assets (only on push to main/master) ─────────────────
+  release-assets:
+    name: Bundle Release Assets
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    permissions: {}
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+
+    steps:
+      - name: Download Linux archive
+        uses: actions/download-artifact@v4
+        with:
+          name: master-chess-linux.tar.gz
+          path: dist/
+
+      - name: Download macOS archive
+        uses: actions/download-artifact@v4
+        with:
+          name: master-chess-macos.tar.gz
+          path: dist/
+
+      - name: Download Windows archive
+        uses: actions/download-artifact@v4
+        with:
+          name: master-chess-windows.zip
+          path: dist/
+
+      - name: List collected assets
+        run: ls -lh dist/
+
+      - name: Upload combined release-assets artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-assets
+          path: dist/
+          if-no-files-found: error
