@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="420" viewBox="0 0 780 420">
+  <defs>
+    <style>
+      .bg { fill: #1e1e2e; }
+      .title-bar { fill: #313244; }
+      .dot-close { fill: #f38ba8; }
+      .dot-min   { fill: #f9e2af; }
+      .dot-max   { fill: #a6e3a1; }
+      .text      { font-family: 'Fira Mono', 'Cascadia Code', 'Courier New', monospace; font-size: 13px; fill: #cdd6f4; }
+      .prompt    { fill: #89dceb; }
+      .cmd       { fill: #cba6f7; }
+      .output    { fill: #cdd6f4; }
+      .keyword   { fill: #89b4fa; }
+      .value     { fill: #a6e3a1; }
+      .muted     { fill: #6c7086; }
+      .title-text{ font-family: 'Fira Mono', 'Cascadia Code', 'Courier New', monospace; font-size: 12px; fill: #a6adc8; }
+    </style>
+  </defs>
+
+  <!-- Window background -->
+  <rect width="780" height="420" rx="10" class="bg"/>
+
+  <!-- Title bar -->
+  <rect width="780" height="36" rx="10" class="title-bar"/>
+  <rect y="18" width="780" height="18" class="title-bar"/>
+
+  <!-- Window dots -->
+  <circle cx="20" cy="18" r="6" class="dot-close"/>
+  <circle cx="40" cy="18" r="6" class="dot-min"/>
+  <circle cx="60" cy="18" r="6" class="dot-max"/>
+
+  <!-- Window title -->
+  <text x="390" y="23" text-anchor="middle" class="title-text">master-chess — UCI Terminal</text>
+
+  <!-- Terminal content -->
+  <!-- Line 1: prompt + uci command -->
+  <text x="16" y="64" class="text"><tspan class="prompt">$ </tspan><tspan class="cmd">./build/master-chess</tspan></text>
+
+  <!-- uci response -->
+  <text x="16" y="84"  class="text"><tspan class="keyword">id name </tspan><tspan class="value">MasterChess (Michael Defense)</tspan></text>
+  <text x="16" y="100" class="text"><tspan class="keyword">id author </tspan><tspan class="output">Hybrid Search-Transformer System</tspan></text>
+  <text x="16" y="116" class="text"><tspan class="keyword">option name </tspan><tspan class="output">Hash type spin default 64 min 1 max 8192</tspan></text>
+  <text x="16" y="132" class="text"><tspan class="keyword">option name </tspan><tspan class="output">GeminiEnabled type check default false</tspan></text>
+  <text x="16" y="148" class="text"><tspan class="keyword">option name </tspan><tspan class="output">PeaceTopN type spin default 3 min 1 max 10</tspan></text>
+  <text x="16" y="164" class="text"><tspan class="value">uciok</tspan></text>
+
+  <!-- isready -->
+  <text x="16" y="184" class="text"><tspan class="muted">&gt; </tspan><tspan class="cmd">isready</tspan></text>
+  <text x="16" y="200" class="text"><tspan class="value">readyok</tspan></text>
+
+  <!-- position + go -->
+  <text x="16" y="220" class="text"><tspan class="muted">&gt; </tspan><tspan class="cmd">position startpos moves e2e4 e7e5</tspan></text>
+  <text x="16" y="240" class="text"><tspan class="muted">&gt; </tspan><tspan class="cmd">go depth 8</tspan></text>
+
+  <!-- search output -->
+  <text x="16" y="260" class="text"><tspan class="keyword">info</tspan><tspan class="output"> depth 1 score cp  14  nodes      21  nps    21000  pv </tspan><tspan class="value">g1f3</tspan></text>
+  <text x="16" y="276" class="text"><tspan class="keyword">info</tspan><tspan class="output"> depth 2 score cp   0  nodes      87  nps    43500  pv </tspan><tspan class="value">g1f3 b8c6</tspan></text>
+  <text x="16" y="292" class="text"><tspan class="keyword">info</tspan><tspan class="output"> depth 3 score cp  30  nodes     312  nps    78000  pv </tspan><tspan class="value">g1f3 b8c6 f1b5</tspan></text>
+  <text x="16" y="308" class="text"><tspan class="keyword">info</tspan><tspan class="output"> depth 4 score cp  15  nodes    1248  nps   156000  pv </tspan><tspan class="value">g1f3 b8c6 f1b5 a7a6</tspan></text>
+  <text x="16" y="324" class="text"><tspan class="keyword">info</tspan><tspan class="output"> depth 5 score cp  28  nodes    6140  nps   307000  pv </tspan><tspan class="value">g1f3 b8c6 f1b5 a7a6 b5a4</tspan></text>
+  <text x="16" y="340" class="text"><tspan class="keyword">info</tspan><tspan class="output"> depth 6 score cp  18  nodes   24320  nps   486400  pv </tspan><tspan class="value">g1f3 g8f6 f1b5 ...</tspan></text>
+  <text x="16" y="356" class="text"><tspan class="keyword">info</tspan><tspan class="output"> depth 7 score cp  22  nodes   97831  nps   652206  pv </tspan><tspan class="value">g1f3 b8c6 d2d4 ...</tspan></text>
+  <text x="16" y="372" class="text"><tspan class="keyword">info</tspan><tspan class="output"> depth 8 score cp  20  nodes  341274  nps   682548  pv </tspan><tspan class="value">g1f3 b8c6 d2d4 ...</tspan></text>
+
+  <!-- bestmove -->
+  <text x="16" y="396" class="text"><tspan class="value">bestmove </tspan><tspan style="fill:#f9e2af; font-weight:bold;">g1f3</tspan></text>
+</svg>
