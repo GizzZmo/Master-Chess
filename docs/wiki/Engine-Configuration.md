@@ -9,7 +9,7 @@ This page documents every UCI option and compile-time constant that controls Mas
 - [UCI Options](#uci-options)
   - [Hash](#hash)
   - [Threads](#threads)
-  - [GeminiEnabled](#geminiEnabled)
+  - [GeminiEnabled](#geminienabled)
   - [GeminiModel](#geminimodel)
   - [PeaceTopN](#peacetopn)
   - [TransformerThreshold](#transformerthreshold)
