@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/home/runner/work/Master-Chess/Master-Chess/src/engine
 
-CXX_FLAGS = -O3 -DNDEBUG -std=gnu++20 -Wall -Wextra -Wpedantic -O3 -march=native -DNDEBUG
+CXX_FLAGS = -Wno-unused-parameter -g -std=gnu++20 -Wall -Wextra -Wpedantic -O0 -g -fsanitize=address
 

@@ -2,6 +2,8 @@ master-chess-tests: \
   /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o \
   /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o \
   /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o \
+  /usr/lib/gcc/x86_64-linux-gnu/13/libasan_preinit.o \
+  /usr/lib/gcc/x86_64-linux-gnu/13/libasan.so \
   CMakeFiles/master-chess-tests.dir/tests/test_bitboard.cpp.o \
   CMakeFiles/master-chess-tests.dir/tests/test_board.cpp.o \
   CMakeFiles/master-chess-tests.dir/tests/test_search.cpp.o \
@@ -36,7 +38,6 @@ master-chess-tests: \
   /usr/lib/gcc/x86_64-linux-gnu/13/libgcc.a \
   /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o \
   /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o \
-  /lib/x86_64-linux-gnu/libm.so.6 \
   /lib64/ld-linux-x86-64.so.2
 
 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o:
@@ -44,6 +45,10 @@ master-chess-tests: \
 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/libasan_preinit.o:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/libasan.so:
 
 CMakeFiles/master-chess-tests.dir/tests/test_bitboard.cpp.o:
 
@@ -112,7 +117,5 @@ CMakeFiles/master-chess-tests.dir/src/engine/search.cpp.o:
 /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o:
-
-/lib/x86_64-linux-gnu/libm.so.6:
 
 /lib64/ld-linux-x86-64.so.2:

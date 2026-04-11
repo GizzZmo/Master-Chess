@@ -1,0 +1,20 @@
+Start testing: Apr 11 11:23 UTC
+----------------------------------------------------------
+1/1 Testing: unit_tests
+1/1 Test: unit_tests
+Command: "/home/runner/work/Master-Chess/Master-Chess/build/master-chess-tests"
+Directory: /home/runner/work/Master-Chess/Master-Chess/build
+"unit_tests" start time: Apr 11 11:23 UTC
+Output:
+----------------------------------------------------------
+
+=== Results: 71 passed, 0 failed ===
+<end of output>
+Test time =   0.23 sec
+----------------------------------------------------------
+Test Passed.
+"unit_tests" end time: Apr 11 11:23 UTC
+"unit_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Apr 11 11:23 UTC

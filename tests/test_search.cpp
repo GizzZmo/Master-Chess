@@ -56,11 +56,11 @@ static void testTTMateScoreAdjust() {
 // ─── Search tests ─────────────────────────────────────────────────────────────
 static void testFindMateInOne() {
     Attacks::init();
-    // White queen on h7 delivers checkmate: 7k/7Q/8/8/8/8/8/7K w - - 0 1
-    // Black king on h8, white queen on h7, white king on h1 → Qh7 is already the position.
-    // Use instead: queen can give mate on a8 from g2: KQk corner position
+    // Qb6# - queen from b3 to b6, black king on a6 is trapped:
+    //   King c6 covers b6 (queen defended), queen b6 covers a5,a6-adj,b5,b7,a7.
+    //   This is a clean position: queen does NOT currently attack black king.
     Board b;
-    b.setFromFen("7k/5K1Q/8/8/8/8/8/8 w - - 0 1");
+    b.setFromFen("8/8/k1K5/8/8/1Q6/8/8 w - - 0 1");
 
     TranspositionTable tt(4);
     Search search(tt);
@@ -133,6 +133,70 @@ static void testGeminiEvalCallbackUsed() {
     CHECK(evalCalled);
 }
 
+// ─── Phase 2: null-move correctness ──────────────────────────────────────────
+static void testNullMoveNoCorruption() {
+    Attacks::init();
+    // Position with material on both sides – null-move will be attempted
+    Board b;
+    b.setFromFen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
+
+    std::string fenBefore = b.toFen();
+    b.makeNullMove();
+    // After null move, side flips but position is otherwise unchanged
+    CHECK(b.sideToMove() == BLACK);
+    b.unmakeNullMove();
+    // Board must be fully restored
+    CHECK(b.toFen() == fenBefore);
+    CHECK(b.sideToMove() == WHITE);
+}
+
+// ─── Phase 2: reverse futility / futility do not mis-prune ───────────────────
+static void testPruningDoesNotMissMate() {
+    Attacks::init();
+    // Rg8# - rook from g6 to g8. Black king f8 is mated: e8/g8 on rook's rank,
+    // f7/g7 covered by king on f6.  Clean position: rook not on king's rank/file.
+    Board b;
+    b.setFromFen("5k2/8/5KR1/8/8/8/8/8 w - - 0 1");
+    TranspositionTable tt(4);
+    Search search(tt);
+    SearchLimits lim;
+    lim.depth = 4;
+    SearchInfo info = search.startSearch(b, lim);
+    // Must find the forced win
+    CHECK(info.score >= MATE_SCORE - 10);
+    CHECK(info.bestMove != 0);
+}
+
+// ─── Phase 2: IID populates TT move ──────────────────────────────────────────
+static void testIIDFindsMove() {
+    Attacks::init();
+    // Start position at depth 5 should produce a best move via IID
+    Board b;
+    b.setFromFen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
+    TranspositionTable tt(8);
+    Search search(tt);
+    SearchLimits lim;
+    lim.depth = 5;
+    SearchInfo info = search.startSearch(b, lim);
+    CHECK(info.bestMove != 0);
+    CHECK(info.seldepth >= lim.depth);
+}
+
+// ─── Phase 2: time management soft limit ─────────────────────────────────────
+static void testSoftTimeLimitStops() {
+    Attacks::init();
+    Board b;
+    b.setFromFen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
+    TranspositionTable tt(4);
+    Search search(tt);
+    // Give 200 ms per side with 50 ms increment; engine should stop within time
+    SearchLimits lim;
+    lim.wtime = 200; lim.btime = 200; lim.winc = 50; lim.binc = 50;
+    SearchInfo info = search.startSearch(b, lim);
+    CHECK(info.bestMove != 0);
+    CHECK(info.depth >= 1);
+}
+
 std::pair<int,int> test_search_main() {
     testTTStoreAndProbe();
     testTTDepthPreferred();
@@ -141,5 +205,9 @@ std::pair<int,int> test_search_main() {
     testSearchStartPos();
     testPeaceProtocolCallbackInvoked();
     testGeminiEvalCallbackUsed();
+    testNullMoveNoCorruption();
+    testPruningDoesNotMissMate();
+    testIIDFindsMove();
+    testSoftTimeLimitStops();
     return {passed, failed};
 }

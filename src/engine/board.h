@@ -52,6 +52,10 @@ public:
     void makeMove(Move m);
     void unmakeMove(Move m);
 
+    // Null-move execution (flips side to move without touching pieces)
+    void makeNullMove();
+    void unmakeNullMove();
+
     // Legality helpers
     bool isInCheck() const;
     bool isSquareAttacked(Square s, Color attacker) const;

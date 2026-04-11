@@ -91,6 +91,7 @@ void UCIEngine::cmdUci(std::ostream& out) {
         << "option name GeminiModel type string default gemini-2.5-pro\n"
         << "option name PeaceTopN type spin default 3 min 1 max 10\n"
         << "option name TransformerThreshold type spin default 4 min 0 max 12\n"
+        << "option name SyzygyPath type string default <empty>\n"
         << "uciok\n" << std::flush;
 }
 
@@ -113,6 +114,8 @@ void UCIEngine::cmdSetOption(const std::string& line, std::ostream& out) {
             size_t mb = std::stoul(value);
             tt_.resize(mb);
         } catch (...) {}
+    } else if (name == "SyzygyPath") {
+        if (value != "<empty>") search_.setSyzygyPath(value);
     }
     (void)out;
 }
